@@ -2,7 +2,7 @@
 
 ## Agente e modelo
 
-OpenCode — DeepSeek V4.1 Flash 1214 (`deepseek/deepseek-flash`), com diagnóstico e proposta de correção delegados a um subagente do OpenCode (mesmo modelo) e revisão/validação feitas na sessão principal.
+OpenCode — DeepSeek V4.1 Flash 1214 (`deepseek/deepseek-flash`)
 
 ## Trecho do log entregue ao agente
 
@@ -35,4 +35,4 @@ Sim. Verifiquei com o código original que, para o instante `2026-03-02 01:30 UT
 
 ## Correção aplicada
 
-Em `loja/relatorio.py`, a data do pedido passou a ser calculada explicitamente no fuso da loja com `ZoneInfo("America/Fortaleza")`, usando `datetime.fromtimestamp(criado_em, tz=FUSO_LOJA)`. Também adicionei `tzdata>=2024.1` em `requirements.txt` para garantir a base de fusos em máquinas sem o pacote do sistema (por exemplo, Windows). Nada em `tests/` foi alterado. A proposta do subagente foi aceita; a única complementação foi a dependência `tzdata` para portabilidade.
+Em `loja/relatorio.py`, a data do pedido passou a ser calculada explicitamente no fuso da loja com `ZoneInfo("America/Fortaleza")`, usando `datetime.fromtimestamp(criado_em, tz=FUSO_LOJA)`. Também adicionei `tzdata>=2024.1` em `requirements.txt` para garantir a base de fusos em máquinas sem o pacote do sistema (por exemplo, Windows). Nada em `tests/` foi alterado.
